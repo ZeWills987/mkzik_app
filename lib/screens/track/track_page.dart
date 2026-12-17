@@ -1,3 +1,4 @@
+import '../../widgets/report_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -252,6 +253,12 @@ class _TrackPageState extends ConsumerState<TrackPage> {
                           label: 'Importer',
                           color: accent,
                           onTap: () => ref.read(importProvider.notifier).startAndWait(track),
+                        ),
+                      if (canReportTrack(track))
+                        _ActionCircle(
+                          icon: Icons.flag_outlined,
+                          label: 'Signaler',
+                          onTap: () => showReportSheet(context, track),
                         ),
                     ],
                   ),
