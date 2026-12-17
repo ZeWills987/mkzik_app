@@ -1,3 +1,4 @@
+import 'report_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -331,6 +332,10 @@ void showTrackActionsSheet(BuildContext context, WidgetRef ref, Track track) {
         Navigator.pop(ctx);
         showAddToPlaylistSheet(context, ref, track);
       },
+      onReport: () {
+        Navigator.pop(ctx);
+        showReportSheet(context, track);
+      },
       onOther: (label) {
         Navigator.pop(ctx);
         toast('$label — à venir');
@@ -347,6 +352,7 @@ class _TrackMenuSheet extends StatelessWidget {
   final VoidCallback onShare;
   final VoidCallback onImport;
   final VoidCallback onAddToPlaylist;
+  final VoidCallback onReport;
   final ValueChanged<String> onOther;
 
   const _TrackMenuSheet({
@@ -357,6 +363,7 @@ class _TrackMenuSheet extends StatelessWidget {
     required this.onShare,
     required this.onImport,
     required this.onAddToPlaylist,
+    required this.onReport,
     required this.onOther,
   });
 
@@ -418,6 +425,8 @@ class _TrackMenuSheet extends StatelessWidget {
           _MenuItem(icon: Icons.download, label: 'TÉLÉCHARGER HORS LIGNE', onTap: () => onOther('Téléchargement')),
           if (external)
             _MenuItem(icon: Icons.cloud_upload, label: 'IMPORTER SUR MKZIK', accent: true, onTap: onImport),
+          // Signalement : nécessite un id Mkzik (absent des externes non importés)
+          if (canReportTrack(track)) _MenuItem(icon: Icons.flag_outlined, label: 'SIGNALER', onTap: onReport),
           const SizedBox(height: 8),
         ],
       ),
